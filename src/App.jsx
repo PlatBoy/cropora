@@ -113,6 +113,24 @@ const MANUAL_LABELS = {
   kn: "ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ", ml: "ഉപയോക്തൃ മാർഗ്ഗദർശി", ur: "صارف کی رہنمائی", ne: "प्रयोगकर्ता मार्गदर्शिका",
   or: "ବ୍ୟବହାରକାରୀ ମାର୍ଗଦର୍ଶିକା", as: "ব্যৱহাৰকাৰীৰ নিৰ্দেশিকা", es: "Manual de usuario"
 };
+const SIMPLE_MODE_COPY = {
+  en: ["Simple mode", "Everyday farm tools only", "Turn on for a simpler dashboard."],
+  hi: ["सरल मोड", "रोज़मर्रा के खेती के काम", "आसान डैशबोर्ड के लिए चालू करें।"],
+  pa: ["ਸਰਲ ਮੋਡ", "ਰੋਜ਼ਾਨਾ ਖੇਤੀ ਦੇ ਕੰਮ", "ਸੌਖੇ ਡੈਸ਼ਬੋਰਡ ਲਈ ਚਾਲੂ ਕਰੋ।"],
+  bn: ["সহজ মোড", "প্রতিদিনের কৃষিকাজের টুল", "সহজ ড্যাশবোর্ডের জন্য চালু করুন।"],
+  ta: ["எளிய முறை", "அன்றாட விவசாயக் கருவிகள்", "எளிய முகப்புக்கு இயக்கவும்."],
+  te: ["సులభ మోడ్", "రోజువారీ వ్యవసాయ సాధనాలు", "సులభమైన డ్యాష్‌బోర్డ్ కోసం ఆన్ చేయండి."],
+  mr: ["सोपे मोड", "रोजच्या शेतीची साधने", "सोप्या डॅशबोर्डसाठी सुरू करा."],
+  gu: ["સરળ મોડ", "રોજિંદા ખેતીનાં સાધનો", "સરળ ડેશબોર્ડ માટે ચાલુ કરો."],
+  kn: ["ಸರಳ ಮೋಡ್", "ದೈನಂದಿನ ಕೃಷಿ ಸಾಧನಗಳು", "ಸರಳ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಾಗಿ ಆನ್ ಮಾಡಿ."],
+  ml: ["ലളിത മോഡ്", "ദൈനംദിന കൃഷി ഉപകരണങ്ങൾ", "ലളിതമായ ഡാഷ്ബോർഡിനായി ഓൺ ചെയ്യുക."],
+  ur: ["آسان موڈ", "روزمرہ کھیتی کے ٹولز", "آسان ڈیش بورڈ کے لیے آن کریں۔"],
+  ne: ["सरल मोड", "दैनिक खेतीका उपकरण", "सजिलो ड्यासबोर्डका लागि सुरु गर्नुहोस्।"],
+  or: ["ସରଳ ମୋଡ୍", "ଦୈନନ୍ଦିନ ଚାଷ ଉପକରଣ", "ସହଜ ଡ୍ୟାସବୋର୍ଡ ପାଇଁ ଚାଲୁ କରନ୍ତୁ।"],
+  as: ["সহজ মোড", "দৈনন্দিন কৃষি সঁজুলি", "সহজ ডেশ্বব'ৰ্ডৰ বাবে চালু কৰক।"],
+  es: ["Modo sencillo", "Herramientas agrícolas básicas", "Actívalo para simplificar el panel."]
+};
+const SIMPLE_MODE_VIEWS = new Set(["analysis", "identify", "history", "disease", "planner", "market", "manual"]);
 const fieldImage =
   "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80";
 const fieldVideos = [
@@ -2755,6 +2773,13 @@ function FloatingNewsBanner() {
 
 function FarmerDashboard({ token, user, language, onFarmChange }) {
   const [activeView, setActiveView] = useState("analysis");
+  const [simpleMode, setSimpleMode] = useState(() => {
+    try {
+      return localStorage.getItem("krishsense-simple-mode") === "true";
+    } catch {
+      return false;
+    }
+  });
   const [accountUser, setAccountUser] = useState(user);
   const [analyses, setAnalyses] = useState([]);
   const [diseases, setDiseases] = useState([]);
@@ -2766,6 +2791,20 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
   const farms = accountUser.farms?.length ? accountUser.farms : [{ id: "", name: accountUser.farmName || text(language, "mainFarm") }];
   const activeFarmId = accountUser.activeFarmId || farms[0]?.id || "";
   const activeFarm = farms.find((farm) => farm.id === activeFarmId) || farms[0];
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("krishsense-simple-mode", String(simpleMode));
+    } catch {
+      // Keep the selected mode for this session if storage is unavailable.
+    }
+  }, [simpleMode]);
+
+  function toggleSimpleMode() {
+    const nextMode = !simpleMode;
+    setSimpleMode(nextMode);
+    if (nextMode && !SIMPLE_MODE_VIEWS.has(activeView)) setActiveView("analysis");
+  }
 
   const loadAnalyses = useCallback(async () => {
     try {
@@ -2836,6 +2875,23 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
             onFarmChange(nextUser.farmName);
           }}
         />
+        <div className={`simple-mode-control${simpleMode ? " is-enabled" : ""}`}>
+          <span className="simple-mode-icon"><Sprout size={17} /></span>
+          <span className="simple-mode-copy">
+            <strong>{SIMPLE_MODE_COPY[language]?.[0] || SIMPLE_MODE_COPY.en[0]}</strong>
+            <small>{SIMPLE_MODE_COPY[language]?.[simpleMode ? 1 : 2] || SIMPLE_MODE_COPY.en[simpleMode ? 1 : 2]}</small>
+          </span>
+          <button
+            className="simple-mode-switch"
+            type="button"
+            role="switch"
+            aria-label={SIMPLE_MODE_COPY[language]?.[0] || SIMPLE_MODE_COPY.en[0]}
+            aria-checked={simpleMode}
+            onClick={toggleSimpleMode}
+          >
+            <span />
+          </button>
+        </div>
         <nav className="side-nav" aria-label={text(language, "farmerDesk")}>
           <button className={activeView === "analysis" ? "active" : ""} onClick={() => setActiveView("analysis")}>
             <Camera size={18} />
@@ -2853,14 +2909,14 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
             <AlertTriangle size={18} />
             {text(language, "diseaseDetection")}
           </button>
-          <button className={activeView === "insights" ? "active" : ""} onClick={() => setActiveView("insights")}>
+          {!simpleMode && <button className={activeView === "insights" ? "active" : ""} onClick={() => setActiveView("insights")}>
             <TrendingUp size={18} />
             {text(language, "insights")}
-          </button>
-          <button className={activeView === "tools" ? "active" : ""} onClick={() => setActiveView("tools")}>
+          </button>}
+          {!simpleMode && <button className={activeView === "tools" ? "active" : ""} onClick={() => setActiveView("tools")}>
             <Calculator size={18} />
             {text(language, "farmTools")}
-          </button>
+          </button>}
           <button className={activeView === "planner" ? "active" : ""} onClick={() => setActiveView("planner")}>
             <CalendarDays size={18} />
             {text(language, "cropPlanner")}
@@ -2869,18 +2925,18 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
             <ShoppingCart size={18} />
             {text(language, "market")}
           </button>
-          <button className={activeView === "loans" ? "active" : ""} onClick={() => setActiveView("loans")}>
+          {!simpleMode && <button className={activeView === "loans" ? "active" : ""} onClick={() => setActiveView("loans")}>
             <HandCoins size={18} />
             {text(language, "loans")}
-          </button>
-          <button className={activeView === "insurance" ? "active" : ""} onClick={() => setActiveView("insurance")}>
+          </button>}
+          {!simpleMode && <button className={activeView === "insurance" ? "active" : ""} onClick={() => setActiveView("insurance")}>
             <ShieldCheck size={18} />
             {text(language, "insurance")}
-          </button>
-          <button className={activeView === "account" ? "active" : ""} onClick={() => setActiveView("account")}>
+          </button>}
+          {!simpleMode && <button className={activeView === "account" ? "active" : ""} onClick={() => setActiveView("account")}>
             <KeyRound size={18} />
             {text(language, "account")}
-          </button>
+          </button>}
           <button className={activeView === "manual" ? "active" : ""} onClick={() => setActiveView("manual")}>
             <BookOpen size={18} />
             {text(language, "userManual")}
@@ -2904,9 +2960,15 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
                 <button className="editorial-primary" type="button" onClick={() => document.getElementById("soil-report-form")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}>
                   <FlaskConical size={16} />{text(language, "soilAnalysis")}
                 </button>
-                <button className="editorial-secondary" type="button" onClick={() => setActiveView("tools")}>
-                  <CloudSun size={16} />{text(language, "farmTools")}
-                </button>
+                {simpleMode ? (
+                  <button className="editorial-secondary" type="button" onClick={() => setActiveView("planner")}>
+                    <CalendarDays size={16} />{text(language, "cropPlanner")}
+                  </button>
+                ) : (
+                  <button className="editorial-secondary" type="button" onClick={() => setActiveView("tools")}>
+                    <CloudSun size={16} />{text(language, "farmTools")}
+                  </button>
+                )}
               </div>
             </div>
             <div className="farmer-editorial-reading">
@@ -2917,15 +2979,15 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
             <span className="farmer-editorial-index" aria-hidden="true">{new Intl.NumberFormat(getIntlLocale(), { minimumIntegerDigits: 2 }).format(1)}</span>
           </section>
         )}
-        <div className="metric-row">
+        <div className={`metric-row${simpleMode ? " simple-mode-metrics" : ""}`}>
           <Metric icon={<Sprout size={19} />} label={text(language, "activeFarm")} value={activeFarm?.name || text(language, "mainFarm")} />
           <Metric icon={<FlaskConical size={19} />} label={text(language, "analyses")} value={analyses.length} />
-          <Metric icon={<Clock3 size={19} />} label={text(language, "pendingReview")} value={pending} />
+          {!simpleMode && <Metric icon={<Clock3 size={19} />} label={text(language, "pendingReview")} value={pending} />}
           <Metric icon={<Leaf size={19} />} label={text(language, "latestSoil")} value={latest?.result.soilType || "None"} />
           <Metric icon={<AlertTriangle size={19} />} label={text(language, "diseaseChecks")} value={diseases.length} />
-          <Metric icon={<HandCoins size={19} />} label={text(language, "loanRequests")} value={pendingLoans ? `${pendingLoans} pending` : loans.length} />
-          <Metric icon={<TrendingUp size={19} />} label={text(language, "averageHealth")} value={insights.averageHealth ?? "None"} />
-          <Metric icon={<Wallet size={19} />} label={text(language, "balance")} value={formatMoney(market.account?.walletBalance || 0)} />
+          {!simpleMode && <Metric icon={<HandCoins size={19} />} label={text(language, "loanRequests")} value={pendingLoans ? `${pendingLoans} pending` : loans.length} />}
+          {!simpleMode && <Metric icon={<TrendingUp size={19} />} label={text(language, "averageHealth")} value={insights.averageHealth ?? "None"} />}
+          {!simpleMode && <Metric icon={<Wallet size={19} />} label={text(language, "balance")} value={formatMoney(market.account?.walletBalance || 0)} />}
         </div>
 
         {recommendations.length > 0 && (

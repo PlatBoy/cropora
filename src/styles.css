@@ -1572,7 +1572,9 @@ html[dir="rtl"] .lang-switch-menu button {
   .news-library-card,
   .news-library-title > span,
   .farm-buddy-trigger,
-  .farmer-editorial-actions button {
+  .farmer-editorial-actions button,
+  .simple-mode-switch,
+  .simple-mode-switch > span {
     transition: none;
   }
 
@@ -2167,6 +2169,91 @@ html[dir="rtl"] .lang-switch-menu button {
   padding: 12px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--panel-soft);
+}
+
+.simple-mode-control {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 10px;
+  margin: 12px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.simple-mode-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--green-dark);
+  background: var(--panel);
+}
+
+.simple-mode-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.simple-mode-copy strong {
+  color: var(--ink);
+  font-size: 0.83rem;
+  line-height: 1.2;
+}
+
+.simple-mode-copy small {
+  color: var(--muted);
+  font-size: 0.69rem;
+  line-height: 1.35;
+}
+
+.simple-mode-switch {
+  width: 42px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--button-muted-strong);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.simple-mode-switch > span {
+  width: 18px;
+  height: 18px;
+  display: block;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.simple-mode-control.is-enabled .simple-mode-switch {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.simple-mode-control.is-enabled .simple-mode-switch > span {
+  transform: translateX(18px);
+  background: var(--bg);
+}
+
+html[dir="rtl"] .simple-mode-control.is-enabled .simple-mode-switch > span {
+  transform: translateX(-18px);
+}
+
+.simple-mode-switch:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.simple-mode-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
 }
 
 .farm-switcher-head {
