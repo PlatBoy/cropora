@@ -32,6 +32,7 @@ import {
   Lock,
   LogOut,
   Mail,
+  Menu,
   MapPin,
   Moon,
   Newspaper,
@@ -131,6 +132,23 @@ const SIMPLE_MODE_COPY = {
   es: ["Modo sencillo", "Herramientas agrícolas básicas", "Actívalo para simplificar el panel."]
 };
 const SIMPLE_MODE_VIEWS = new Set(["analysis", "identify", "history", "disease", "planner", "market", "manual"]);
+const MOBILE_NAV_COPY = {
+  en: ["Soil", "Identify", "Plan", "Market", "More"],
+  hi: ["मिट्टी", "पहचान", "योजना", "बाज़ार", "और"],
+  pa: ["ਮਿੱਟੀ", "ਪਛਾਣ", "ਯੋਜਨਾ", "ਬਾਜ਼ਾਰ", "ਹੋਰ"],
+  bn: ["মাটি", "শনাক্ত", "পরিকল্পনা", "বাজার", "আরও"],
+  ta: ["மண்", "அடையாளம்", "திட்டம்", "சந்தை", "மேலும்"],
+  te: ["మట్టి", "గుర్తింపు", "ప్రణాళిక", "మార్కెట్", "మరిన్ని"],
+  mr: ["माती", "ओळख", "नियोजन", "बाजार", "आणखी"],
+  gu: ["માટી", "ઓળખ", "યોજના", "બજાર", "વધુ"],
+  kn: ["ಮಣ್ಣು", "ಗುರುತು", "ಯೋಜನೆ", "ಮಾರುಕಟ್ಟೆ", "ಇನ್ನಷ್ಟು"],
+  ml: ["മണ്ണ്", "തിരിച്ചറിയൽ", "പദ്ധതി", "വിപണി", "കൂടുതൽ"],
+  ur: ["مٹی", "شناخت", "منصوبہ", "بازار", "مزید"],
+  ne: ["माटो", "पहिचान", "योजना", "बजार", "थप"],
+  or: ["ମାଟି", "ଚିହ୍ନଟ", "ଯୋଜନା", "ବଜାର", "ଅଧିକ"],
+  as: ["মাটি", "চিনাক্ত", "পৰিকল্পনা", "বজাৰ", "অধিক"],
+  es: ["Suelo", "Identificar", "Plan", "Mercado", "Más"]
+};
 const fieldImage =
   "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80";
 const fieldVideos = [
@@ -2773,6 +2791,8 @@ function FloatingNewsBanner() {
 
 function FarmerDashboard({ token, user, language, onFarmChange }) {
   const [activeView, setActiveView] = useState("analysis");
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const mobileMoreButtonRef = useRef(null);
   const [simpleMode, setSimpleMode] = useState(() => {
     try {
       return localStorage.getItem("krishsense-simple-mode") === "true";
@@ -2855,6 +2875,51 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
     [analyses, diseases, tasks, activeFarm]
   );
   const notifications = useMemo(() => buildNotifications(analyses, loans, market, tasks), [analyses, loans, market, tasks]);
+  const mobileNavCopy = MOBILE_NAV_COPY[language] || MOBILE_NAV_COPY.en;
+  const mobilePrimaryItems = [
+    { view: "analysis", label: mobileNavCopy[0], fullLabel: text(language, "soilAnalysis"), icon: <FlaskConical size={19} /> },
+    { view: "identify", label: mobileNavCopy[1], fullLabel: text(language, "soilIdentifier"), icon: <Search size={19} /> },
+    { view: "planner", label: mobileNavCopy[2], fullLabel: text(language, "cropPlanner"), icon: <CalendarDays size={19} /> },
+    { view: "market", label: mobileNavCopy[3], fullLabel: text(language, "market"), icon: <ShoppingCart size={19} /> }
+  ];
+  const mobileMoreItems = [
+    { view: "history", label: text(language, "history"), icon: <ClipboardList size={18} /> },
+    { view: "disease", label: text(language, "diseaseDetection"), icon: <AlertTriangle size={18} /> },
+    ...(!simpleMode ? [
+      { view: "insights", label: text(language, "insights"), icon: <TrendingUp size={18} /> },
+      { view: "tools", label: text(language, "farmTools"), icon: <Calculator size={18} /> },
+      { view: "loans", label: text(language, "loans"), icon: <HandCoins size={18} /> },
+      { view: "insurance", label: text(language, "insurance"), icon: <ShieldCheck size={18} /> },
+      { view: "account", label: text(language, "account"), icon: <KeyRound size={18} /> }
+    ] : []),
+    { view: "manual", label: text(language, "userManual"), icon: <BookOpen size={18} /> }
+  ];
+
+  useEffect(() => {
+    if (!mobileMoreOpen) return undefined;
+    function closeOnEscape(event) {
+      if (event.key === "Escape") {
+        setMobileMoreOpen(false);
+        mobileMoreButtonRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMoreOpen]);
+
+  function selectMobileView(view) {
+    const alreadyActive = activeView === view;
+    setActiveView(view);
+    setMobileMoreOpen(false);
+    if (view === "analysis" && alreadyActive) {
+      window.setTimeout(() => {
+        document.getElementById("soil-report-form")?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }, 0);
+    }
+  }
 
   return (
     <div className="dashboard-grid">
@@ -3022,6 +3087,49 @@ function FarmerDashboard({ token, user, language, onFarmChange }) {
         {activeView === "account" && <PasswordPanel token={token} />}
         {activeView === "manual" && <UserManualPanel language={language} onNavigate={setActiveView} />}
       </section>
+
+      <nav className="mobile-farmer-nav" aria-label={text(language, "farmerDesk")}>
+        {mobilePrimaryItems.map((item) => (
+          <button
+            className={activeView === item.view ? "active" : ""}
+            key={item.view}
+            type="button"
+            onClick={() => selectMobileView(item.view)}
+            aria-label={item.fullLabel}
+            aria-current={activeView === item.view ? "page" : undefined}
+            title={item.fullLabel}
+          >
+            {item.icon}<span>{item.label}</span>
+          </button>
+        ))}
+        <button
+          ref={mobileMoreButtonRef}
+          className={`${mobileMoreOpen || mobileMoreItems.some((item) => item.view === activeView) ? "active" : ""}`}
+          type="button"
+          onClick={() => setMobileMoreOpen((open) => !open)}
+          aria-label={mobileMoreCopy[4]}
+          aria-expanded={mobileMoreOpen}
+          aria-controls={mobileMoreOpen ? "mobile-farmer-more" : undefined}
+          title={mobileMoreCopy[4]}
+        >
+          <Menu size={19} /><span>{mobileMoreCopy[4]}</span>
+        </button>
+      </nav>
+
+      {mobileMoreOpen && <button className="mobile-farmer-backdrop" type="button" onClick={() => setMobileMoreOpen(false)} aria-label={localize("Close menu")} />}
+      {mobileMoreOpen && <section className="mobile-farmer-more" id="mobile-farmer-more" aria-label={mobileMoreCopy[4]}>
+        <div className="mobile-farmer-more-heading">
+          <strong>{text(language, "farmerDesk")}</strong>
+          <button className="icon-button" type="button" onClick={() => setMobileMoreOpen(false)} aria-label={localize("Close menu")} title={localize("Close menu")}><ChevronDown size={19} /></button>
+        </div>
+        <div className="mobile-farmer-more-grid">
+          {mobileMoreItems.map((item) => (
+            <button className={activeView === item.view ? "active" : ""} key={item.view} type="button" onClick={() => selectMobileView(item.view)} aria-current={activeView === item.view ? "page" : undefined}>
+              {item.icon}<span>{item.label}</span>
+            </button>
+          ))}
+        </div>
+      </section>}
     </div>
   );
 }
