@@ -18,7 +18,7 @@ const envSchema = z.object({
   CLOUDINARY_FOLDER: z.string().default("krishsense/soil-photos"),
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().min(8).optional(),
-  ADMIN_NAME: z.string().default("Krishisense Admin"),
+  ADMIN_NAME: z.string().default("Fasalyra Admin"),
   TURNSTILE_SITE_KEY: z.string().trim().min(1).optional(),
   TURNSTILE_SECRET_KEY: z.string().trim().min(1).optional()
 }).superRefine((values, context) => {

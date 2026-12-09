@@ -531,21 +531,21 @@ const UI_COPY = Object.fromEntries(UI_COPY_KEYS.map((key, index) => [
   Object.fromEntries(Object.entries(UI_COPY_ROWS).map(([code, row]) => [code, row[index]]))
 ]));
 const ABOUT_COPY = {
-  en: ["About Krishisense", "Better decisions begin with the soil.", "Krishisense brings soil insights, crop health checks, and farm planning together, helping farmers choose a clearer next step."],
-  hi: ["कृषिसेंस के बारे में", "बेहतर फैसले मिट्टी को समझने से शुरू होते हैं।", "Krishisense मिट्टी की जानकारी, फसल स्वास्थ्य जाँच और खेत की योजना को एक जगह लाता है, ताकि किसान अगला कदम सोच-समझकर चुन सकें।"],
-  pa: ["Krishisense ਬਾਰੇ", "ਚੰਗੇ ਫੈਸਲੇ ਮਿੱਟੀ ਨੂੰ ਸਮਝਣ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।", "Krishisense ਮਿੱਟੀ ਦੀ ਜਾਣਕਾਰੀ, ਫ਼ਸਲ ਦੀ ਸਿਹਤ ਜਾਂਚ ਅਤੇ ਖੇਤ ਦੀ ਯੋਜਨਾ ਇਕੱਠੇ ਕਰਦਾ ਹੈ, ਤਾਂ ਜੋ ਕਿਸਾਨ ਅਗਲਾ ਕਦਮ ਸੋਚ-ਸਮਝ ਕੇ ਚੁਣ ਸਕਣ।"],
-  bn: ["Krishisense সম্পর্কে", "ভালো সিদ্ধান্ত মাটি বোঝা থেকেই শুরু হয়।", "Krishisense মাটির তথ্য, ফসলের স্বাস্থ্য পরীক্ষা এবং খামারের পরিকল্পনাকে একসঙ্গে আনে, যাতে কৃষকেরা পরের পদক্ষেপটি বুঝে নিতে পারেন।"],
-  ta: ["Krishisense பற்றி", "சிறந்த முடிவுகள் மண்ணைப் புரிந்துகொள்வதில் தொடங்குகின்றன.", "Krishisense மண் தகவல், பயிர் ஆரோக்கியச் சோதனை, பண்ணைத் திட்டமிடல் ஆகியவற்றை ஒன்றிணைத்து, அடுத்த படியைத் தெளிவாகத் தேர்ந்தெடுக்க உதவுகிறது."],
-  te: ["Krishisense గురించి", "మంచి నిర్ణయాలు నేలను అర్థం చేసుకోవడంతో ప్రారంభమవుతాయి.", "Krishisense నేల సమాచారం, పంట ఆరోగ్య తనిఖీలు, పొలం ప్రణాళికను ఒకచోట చేర్చి, రైతులు తదుపరి అడుగును స్పష్టంగా ఎంచుకోవడంలో సహాయపడుతుంది."],
-  mr: ["Krishisense बद्दल", "चांगले निर्णय माती समजून घेण्यापासून सुरू होतात.", "Krishisense मातीची माहिती, पिकांच्या आरोग्याची तपासणी आणि शेताचे नियोजन एकत्र आणते, ज्यामुळे शेतकऱ्यांना पुढचे पाऊल स्पष्टपणे ठरवता येते."],
-  gu: ["Krishisense વિશે", "સારા નિર્ણયો માટીને સમજવાથી શરૂ થાય છે.", "Krishisense માટીની માહિતી, પાકના આરોગ્યની તપાસ અને ખેતરનું આયોજન એકસાથે આપે છે, જેથી ખેડૂતો આગળનું પગલું વધુ સ્પષ્ટ રીતે પસંદ કરી શકે."],
-  kn: ["Krishisense ಬಗ್ಗೆ", "ಉತ್ತಮ ನಿರ್ಧಾರಗಳು ಮಣ್ಣನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದರಿಂದ ಆರಂಭವಾಗುತ್ತವೆ.", "Krishisense ಮಣ್ಣಿನ ಮಾಹಿತಿ, ಬೆಳೆ ಆರೋಗ್ಯ ಪರಿಶೀಲನೆ ಮತ್ತು ಕೃಷಿ ಯೋಜನೆಯನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ, ರೈತರಿಗೆ ಮುಂದಿನ ಹೆಜ್ಜೆಯನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಆಯ್ಕೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."],
-  ml: ["Krishisense-നെക്കുറിച്ച്", "നല്ല തീരുമാനങ്ങൾ മണ്ണിനെ മനസ്സിലാക്കുന്നതിൽ തുടങ്ങുന്നു.", "Krishisense മണ്ണിന്റെ വിവരങ്ങൾ, വിളയുടെ ആരോഗ്യ പരിശോധന, കൃഷിയിട ആസൂത്രണം എന്നിവ ഒരുമിച്ച് നൽകുന്നു; അടുത്ത നടപടി വ്യക്തമായി തിരഞ്ഞെടുക്കാൻ ഇത് കർഷകരെ സഹായിക്കുന്നു."],
-  ur: ["Krishisense کے بارے میں", "بہتر فیصلے مٹی کو سمجھنے سے شروع ہوتے ہیں۔", "Krishisense مٹی کی معلومات، فصل کی صحت کی جانچ اور کھیت کی منصوبہ بندی کو یکجا کرتا ہے، تاکہ کسان اگلا قدم زیادہ وضاحت سے چن سکیں۔"],
-  ne: ["Krishisense बारेमा", "राम्रो निर्णय माटो बुझ्नबाट सुरु हुन्छ।", "Krishisense ले माटोको जानकारी, बालीको स्वास्थ्य जाँच र खेतको योजना एउटै ठाउँमा ल्याउँछ, जसले किसानलाई अर्को कदम स्पष्ट रूपमा छान्न मद्दत गर्छ।"],
-  or: ["Krishisense ବିଷୟରେ", "ଭଲ ନିଷ୍ପତ୍ତି ମାଟିକୁ ବୁଝିବାରୁ ଆରମ୍ଭ ହୁଏ।", "Krishisense ମାଟିର ସୂଚନା, ଫସଲର ସ୍ୱାସ୍ଥ୍ୟ ଯାଞ୍ଚ ଏବଂ ଚାଷ ଯୋଜନାକୁ ଏକାଠି କରେ, ଯାହାଦ୍ୱାରା ଚାଷୀମାନେ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ ସ୍ପଷ୍ଟ ଭାବେ ବାଛିପାରନ୍ତି।"],
-  as: ["Krishisense বিষয়ে", "ভাল সিদ্ধান্ত মাটি বুজাৰ পৰাই আৰম্ভ হয়।", "Krishisense-এ মাটিৰ তথ্য, শস্যৰ স্বাস্থ্য পৰীক্ষা আৰু খেতিৰ পৰিকল্পনা একেলগে আনে, যাতে কৃষকে পৰৱৰ্তী পদক্ষেপটো স্পষ্টকৈ বাছি ল’ব পাৰে।"],
-  es: ["Acerca de Krishisense", "Las mejores decisiones empiezan por conocer el suelo.", "Krishisense reúne información del suelo, revisiones de cultivos y planificación de la finca para ayudar a los agricultores a elegir el siguiente paso con claridad."]
+  en: ["About Fasalyra", "Better decisions begin with the soil.", "Fasalyra brings soil insights, crop health checks, and farm planning together, helping farmers choose a clearer next step."],
+  hi: ["Fasalyra के बारे में", "बेहतर फैसले मिट्टी को समझने से शुरू होते हैं।", "Fasalyra मिट्टी की जानकारी, फसल स्वास्थ्य जाँच और खेत की योजना को एक जगह लाता है, ताकि किसान अगला कदम सोच-समझकर चुन सकें।"],
+  pa: ["Fasalyra ਬਾਰੇ", "ਚੰਗੇ ਫੈਸਲੇ ਮਿੱਟੀ ਨੂੰ ਸਮਝਣ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।", "Fasalyra ਮਿੱਟੀ ਦੀ ਜਾਣਕਾਰੀ, ਫ਼ਸਲ ਦੀ ਸਿਹਤ ਜਾਂਚ ਅਤੇ ਖੇਤ ਦੀ ਯੋਜਨਾ ਇਕੱਠੇ ਕਰਦਾ ਹੈ, ਤਾਂ ਜੋ ਕਿਸਾਨ ਅਗਲਾ ਕਦਮ ਸੋਚ-ਸਮਝ ਕੇ ਚੁਣ ਸਕਣ।"],
+  bn: ["Fasalyra সম্পর্কে", "ভালো সিদ্ধান্ত মাটি বোঝা থেকেই শুরু হয়।", "Fasalyra মাটির তথ্য, ফসলের স্বাস্থ্য পরীক্ষা এবং খামারের পরিকল্পনাকে একসঙ্গে আনে, যাতে কৃষকেরা পরের পদক্ষেপটি বুঝে নিতে পারেন।"],
+  ta: ["Fasalyra பற்றி", "சிறந்த முடிவுகள் மண்ணைப் புரிந்துகொள்வதில் தொடங்குகின்றன.", "Fasalyra மண் தகவல், பயிர் ஆரோக்கியச் சோதனை, பண்ணைத் திட்டமிடல் ஆகியவற்றை ஒன்றிணைத்து, அடுத்த படியைத் தெளிவாகத் தேர்ந்தெடுக்க உதவுகிறது."],
+  te: ["Fasalyra గురించి", "మంచి నిర్ణయాలు నేలను అర్థం చేసుకోవడంతో ప్రారంభమవుతాయి.", "Fasalyra నేల సమాచారం, పంట ఆరోగ్య తనిఖీలు, పొలం ప్రణాళికను ఒకచోట చేర్చి, రైతులు తదుపరి అడుగును స్పష్టంగా ఎంచుకోవడంలో సహాయపడుతుంది."],
+  mr: ["Fasalyra बद्दल", "चांगले निर्णय माती समजून घेण्यापासून सुरू होतात.", "Fasalyra मातीची माहिती, पिकांच्या आरोग्याची तपासणी आणि शेताचे नियोजन एकत्र आणते, ज्यामुळे शेतकऱ्यांना पुढचे पाऊल स्पष्टपणे ठरवता येते."],
+  gu: ["Fasalyra વિશે", "સારા નિર્ણયો માટીને સમજવાથી શરૂ થાય છે.", "Fasalyra માટીની માહિતી, પાકના આરોગ્યની તપાસ અને ખેતરનું આયોજન એકસાથે આપે છે, જેથી ખેડૂતો આગળનું પગલું વધુ સ્પષ્ટ રીતે પસંદ કરી શકે."],
+  kn: ["Fasalyra ಬಗ್ಗೆ", "ಉತ್ತಮ ನಿರ್ಧಾರಗಳು ಮಣ್ಣನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದರಿಂದ ಆರಂಭವಾಗುತ್ತವೆ.", "Fasalyra ಮಣ್ಣಿನ ಮಾಹಿತಿ, ಬೆಳೆ ಆರೋಗ್ಯ ಪರಿಶೀಲನೆ ಮತ್ತು ಕೃಷಿ ಯೋಜನೆಯನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ, ರೈತರಿಗೆ ಮುಂದಿನ ಹೆಜ್ಜೆಯನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಆಯ್ಕೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."],
+  ml: ["Fasalyra-നെക്കുറിച്ച്", "നല്ല തീരുമാനങ്ങൾ മണ്ണിനെ മനസ്സിലാക്കുന്നതിൽ തുടങ്ങുന്നു.", "Fasalyra മണ്ണിന്റെ വിവരങ്ങൾ, വിളയുടെ ആരോഗ്യ പരിശോധന, കൃഷിയിട ആസൂത്രണം എന്നിവ ഒരുമിച്ച് നൽകുന്നു; അടുത്ത നടപടി വ്യക്തമായി തിരഞ്ഞെടുക്കാൻ ഇത് കർഷകരെ സഹായിക്കുന്നു."],
+  ur: ["Fasalyra کے بارے میں", "بہتر فیصلے مٹی کو سمجھنے سے شروع ہوتے ہیں۔", "Fasalyra مٹی کی معلومات، فصل کی صحت کی جانچ اور کھیت کی منصوبہ بندی کو یکجا کرتا ہے، تاکہ کسان اگلا قدم زیادہ وضاحت سے چن سکیں۔"],
+  ne: ["Fasalyra बारेमा", "राम्रो निर्णय माटो बुझ्नबाट सुरु हुन्छ।", "Fasalyra ले माटोको जानकारी, बालीको स्वास्थ्य जाँच र खेतको योजना एउटै ठाउँमा ल्याउँछ, जसले किसानलाई अर्को कदम स्पष्ट रूपमा छान्न मद्दत गर्छ।"],
+  or: ["Fasalyra ବିଷୟରେ", "ଭଲ ନିଷ୍ପତ୍ତି ମାଟିକୁ ବୁଝିବାରୁ ଆରମ୍ଭ ହୁଏ।", "Fasalyra ମାଟିର ସୂଚନା, ଫସଲର ସ୍ୱାସ୍ଥ୍ୟ ଯାଞ୍ଚ ଏବଂ ଚାଷ ଯୋଜନାକୁ ଏକାଠି କରେ, ଯାହାଦ୍ୱାରା ଚାଷୀମାନେ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ ସ୍ପଷ୍ଟ ଭାବେ ବାଛିପାରନ୍ତି।"],
+  as: ["Fasalyra বিষয়ে", "ভাল সিদ্ধান্ত মাটি বুজাৰ পৰাই আৰম্ভ হয়।", "Fasalyra-এ মাটিৰ তথ্য, শস্যৰ স্বাস্থ্য পৰীক্ষা আৰু খেতিৰ পৰিকল্পনা একেলগে আনে, যাতে কৃষকে পৰৱৰ্তী পদক্ষেপটো স্পষ্টকৈ বাছি ল’ব পাৰে।"],
+  es: ["Acerca de Fasalyra", "Las mejores decisiones empiezan por conocer el suelo.", "Fasalyra reúne información del suelo, revisiones de cultivos y planificación de la finca para ayudar a los agricultores a elegir el siguiente paso con claridad."]
 };
 const LANDING_REVIEW_COPY = {
   en: ["Farmer reviews", "Illustrative sample feedback only. These are not verified customer reviews.", "I can keep soil photos and field details together before planning my next step.", "Having crop health and field tasks in one place helps me organize the season.", "The guidance gives me a starting point; I still confirm decisions with local advice."],
@@ -1117,7 +1117,7 @@ function printAnalysisReport(analysis) {
   const html = `<!doctype html>
 <html>
   <head>
-    <title>${escapeHtml(localize("Analysis result"))} · Krishisense</title>
+    <title>${escapeHtml(localize("Analysis result"))} · Fasalyra</title>
     <style>
       body { font-family: Arial, sans-serif; color: #17231b; padding: 28px; line-height: 1.45; }
       h1 { margin: 0 0 4px; color: #21663a; }
@@ -1130,7 +1130,7 @@ function printAnalysisReport(analysis) {
     </style>
   </head>
   <body>
-    <h1>${escapeHtml(localize("Analysis result"))} · Krishisense</h1>
+    <h1>${escapeHtml(localize("Analysis result"))} · Fasalyra</h1>
     <p class="muted">${escapeHtml(formatDate(analysis.createdAt))}</p>
     ${analysis.photoUrl ? `<img src="${escapeHtml(analysis.photoUrl)}" alt="Soil" style="width:180px;height:130px;object-fit:cover;border-radius:8px" />` : ""}
     <table>${rows.map(([label, value]) => `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(value == null ? localize("Not available") : value)}</td></tr>`).join("")}</table>
@@ -1273,7 +1273,7 @@ function buildNotifications(analyses, loans, market, tasks) {
     });
   if (!notifications.length) {
     notifications.push({
-      title: "Welcome to Krishisense",
+      title: "Welcome to Fasalyra",
       detail: "Upload soil photos, apply for loans, and track farm tools here."
     });
   }
@@ -1345,7 +1345,7 @@ function App() {
     return (
       <main className="loading-screen">
         <Sprout size={34} />
-        <span>Opening Krishisense</span>
+        <span>Opening Fasalyra</span>
       </main>
     );
   }
@@ -1964,9 +1964,9 @@ function LoginView({ onLogin, theme, onThemeToggle, language, onLanguageChange }
   return (
     <main className={`auth-shell landing-shell${aboutFinaleActive ? " about-finale-active" : ""}`} id="home" ref={landingRef}>
       <nav className="auth-page-nav" aria-label={localize("Homepage navigation")}>
-        <a className="auth-nav-brand" href="#home" aria-label="Krishisense home">
+        <a className="auth-nav-brand" href="#home" aria-label="Fasalyra home">
           <span className="brand-mark"><Sprout size={18} /></span>
-          <strong>Krishisense</strong>
+          <strong>Fasalyra</strong>
         </a>
         <div className="landing-nav-controls">
           <div className="auth-page-nav-links">
@@ -2028,7 +2028,7 @@ function LoginView({ onLogin, theme, onThemeToggle, language, onLanguageChange }
           <div className="brand-lockup">
             <div>
               <p>{text(language, "farmTools")}</p>
-              <h1>Krishisense</h1>
+              <h1>Fasalyra</h1>
               <p className="landing-hero-declaration">{aboutCopy[1]}</p>
             </div>
           </div>
@@ -2341,7 +2341,7 @@ function LoginView({ onLogin, theme, onThemeToggle, language, onLanguageChange }
 
       <section className="landing-journal" id="field-journal" aria-labelledby="landing-journal-title" data-reveal>
         <div className="landing-journal-heading">
-          <span className="landing-section-kicker"><span>05</span>{localize("Krishisense quick guide")}</span>
+          <span className="landing-section-kicker"><span>05</span>{localize("Fasalyra quick guide")}</span>
           <h2 id="landing-journal-title">{blogLabel}</h2>
           <p>{JOURNAL_INTRO[language] || JOURNAL_INTRO.en}</p>
           <button className="landing-community-write" type="button" onClick={() => openCommunityForm("blog")}>{communityText(language, 1)} <ChevronRight size={16} /></button>
@@ -2406,7 +2406,7 @@ function LoginView({ onLogin, theme, onThemeToggle, language, onLanguageChange }
               </div>
               <div className="about-image-wrap">
                 <img src={fieldImage} alt={localize("Farm field at sunrise")} loading="lazy" />
-                <span className="about-image-caption">Krishisense <Sprout size={16} /></span>
+                <span className="about-image-caption">Fasalyra <Sprout size={16} /></span>
               </div>
             </article>
 
@@ -2440,7 +2440,7 @@ function LoginView({ onLogin, theme, onThemeToggle, language, onLanguageChange }
               <div className="about-copy">
                 <h2 id="about-final-heading">
                   <span className="about-hindi-tagline" lang="hi">चूज़ सुपीरियॉरिटी</span>
-                  <span lang="en">choose krishisense</span>
+                  <span lang="en">choose fasalyra</span>
                 </h2>
               </div>
             </article>
@@ -2537,7 +2537,7 @@ function Dashboard({ session, onLogout, theme, onThemeToggle, language, onLangua
             <Sprout size={23} />
           </span>
           <div>
-            <strong>Krishisense</strong>
+            <strong>Fasalyra</strong>
             <span>{session.user.role === "admin" ? text(language, "adminConsole") : farmName || text(language, "farmerDesk")}</span>
           </div>
         </div>
@@ -3217,7 +3217,7 @@ function UserManualPanel({ language, onNavigate }) {
         <BookOpen size={22} />
         <div>
           <span className="eyebrow">{text(language, "userManual")}</span>
-          <h2 id="user-manual-title">{localize("Krishisense quick guide")}</h2>
+          <h2 id="user-manual-title">{localize("Fasalyra quick guide")}</h2>
         </div>
       </div>
       <p className="user-manual-intro">{localize("Follow these steps to set up a farm, understand your reports, and use the main tools.")}</p>
@@ -4557,7 +4557,7 @@ function AiAssistantPanel({ token, latest, latestDisease, tasks, farm, language 
           <p className="assistant-welcome">{localize("Ask about crop care, soil, irrigation, pests or planning. You can ask follow-up questions too.")}</p>
         ) : messages.map((message, index) => (
           <article className={`assistant-message ${message.role}`} key={`${message.role}-${index}`}>
-            <span>{message.role === "assistant" ? (message.source === "fallback" ? localize("General guidance · AI unavailable") : "Krishisense") : localize("You")}</span>
+            <span>{message.role === "assistant" ? (message.source === "fallback" ? localize("General guidance · AI unavailable") : "Fasalyra") : localize("You")}</span>
             <div>{assistantAnswerLines(message.content).map((line, lineIndex) => <p key={`${line}-${lineIndex}`}>{message.role === "assistant" ? localize(line) : line}</p>)}</div>
           </article>
         ))}

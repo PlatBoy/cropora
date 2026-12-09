@@ -40,4 +40,4 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: ADMIN_NAME
-        value: Krishisense Admin
+        value: Fasalyra Admin
