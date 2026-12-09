@@ -4,6 +4,7 @@ uploads/
 server/data/
 .env
 .env.*
+*.env
 !.env.example
 .DS_Store
 *.log
